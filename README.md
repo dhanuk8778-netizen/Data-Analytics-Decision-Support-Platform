@@ -1,4 +1,4 @@
-# Customer Intelligence Dashboard
+# Data Analytics & Decision Support Platform
 
 A full-stack restaurant analytics dashboard built with **FastAPI** (backend) and **vanilla HTML/CSS/JS** (frontend).
 
