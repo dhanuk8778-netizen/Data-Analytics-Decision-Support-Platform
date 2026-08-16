@@ -1,0 +1,245 @@
+/* ============= RESET ============= */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg: #f5f5f5;
+    --white: #fff;
+    --dark: #1e1b2e;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --green: #16a34a;
+    --orange: #ea580c;
+    --red: #dc2626;
+    --gray-200: #e5e7eb;
+    --gray-400: #9ca3af;
+    --gray-600: #4b5563;
+    --gray-800: #1f2937;
+    --radius: 8px;
+    --shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+/* === PAGE: exactly 100vh, no scroll, flex column === */
+html, body {
+    width: 100%; height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--gray-800);
+    line-height: 1.35;
+}
+body { display: flex; flex-direction: column; }
+
+/* ============= HEADER ============= */
+.header {
+    background: var(--dark);
+    padding: 10px 24px 7px;
+    flex: 0 0 auto;
+}
+.header__title    { color: var(--purple); font-size: 17px; font-weight: 700; }
+.header__subtitle { color: var(--gray-400); font-size: 10px; margin-top: 1px; }
+
+/* ============= TABS — natural size, spread evenly ============= */
+.tabs {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    flex: 0 0 auto;
+    padding: 0;
+}
+
+.tabs__btn {
+    padding: 7px 20px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-600);
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+}
+.tabs__btn:hover   { color: var(--purple); }
+.tabs__btn--active { color: var(--purple); border-bottom-color: var(--purple); }
+
+/* ============= UPLOAD — fills remaining viewport ============= */
+.upload-section {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+}
+
+.upload-card {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    padding: 44px 40px;
+    text-align: center;
+    width: 520px;
+}
+.upload-icon       { margin-bottom: 14px; }
+.upload-card h2    { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.upload-desc       { color: var(--gray-600); font-size: 13px; margin-bottom: 14px; line-height: 1.45; }
+.upload-columns    { font-size: 11px; color: var(--gray-400); margin-bottom: 5px; line-height: 1.6; }
+
+.upload-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-top: 18px; padding: 10px 26px;
+    background: var(--purple); color: var(--white);
+    border: none; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.upload-btn:hover { background: #6d28d9; }
+.file-name   { margin-top: 10px; font-size: 12px; color: var(--gray-600); font-weight: 500; }
+.submit-btn {
+    display: block; width: 100%; margin-top: 18px; padding: 11px;
+    background: var(--purple); color: var(--white);
+    border: none; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.submit-btn:hover:not(:disabled) { background: #6d28d9; }
+.submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.upload-error { margin-top: 8px; color: var(--red); font-size: 11px; min-height: 14px; }
+.loader       { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--gray-600); }
+.spinner      { width: 16px; height: 16px; border: 2px solid var(--gray-200); border-top-color: var(--purple); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============= DASHBOARD — flex:1 fills everything below tabs ============= */
+.dashboard {
+    flex: 1 1 0;
+    min-height: 0;                 /* critical: allow flex children to shrink */
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    padding: 8px 14px 10px;
+    overflow: hidden;
+}
+
+/* each tab-content is hidden by default */
+.tab-content { display: none; }
+
+/* active tab fills the entire dashboard area */
+.tab-content--active {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* ============= KPI ROWS — fixed height ============= */
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 7px;
+    flex: 0 0 auto;
+}
+.kpi-row--5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* ============= KPI CARD ============= */
+.kpi-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    box-shadow: var(--shadow);
+    border-left: 3px solid transparent;
+    min-width: 0; overflow: hidden;
+}
+.kpi-card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.kpi-card--purple { border-left-color: var(--purple); }
+.kpi-card--orange { border-left-color: var(--orange); }
+.kpi-card--green  { border-left-color: var(--green); }
+.kpi-card--small  { padding: 6px 8px; }
+
+.kpi-card__header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 2px;
+}
+.kpi-card__label {
+    font-size: 9px; font-weight: 600; color: var(--gray-600);
+    text-transform: uppercase; letter-spacing: 0.2px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.kpi-card__icon {
+    width: 22px; height: 22px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; flex-shrink: 0;
+}
+.kpi-card__icon--green  { background: #dcfce7; color: var(--green); }
+.kpi-card__icon--purple { background: var(--purple-light); color: var(--purple); }
+.kpi-card__icon--orange { background: #ffedd5; color: var(--orange); }
+
+.kpi-card__value {
+    font-size: 17px; font-weight: 700; color: var(--gray-800);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.kpi-card--small .kpi-card__value { font-size: 14px; }
+.kpi-card__value--green  { color: var(--green); }
+.kpi-card__value--red    { color: var(--red); }
+.kpi-card__value--purple { color: var(--purple); }
+
+.kpi-card__change { font-size: 9px; font-weight: 600; }
+.kpi-card__change.positive { color: var(--green); }
+.kpi-card__change.negative { color: var(--red); }
+.kpi-card__sub { font-size: 9px; color: var(--gray-400); }
+
+/* ============= TOOLTIP ============= */
+.tooltip { position: relative; cursor: help; color: var(--gray-400); font-size: 9px; }
+.tooltip:hover::after {
+    content: attr(data-tip);
+    position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%);
+    background: var(--gray-800); color: var(--white);
+    padding: 3px 7px; border-radius: 4px; font-size: 9px;
+    white-space: nowrap; z-index: 10;
+    font-weight: 400; text-transform: none; letter-spacing: 0;
+}
+
+/* ============= CHARTS — flex:1 fills ALL remaining space ============= */
+.charts-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+    margin-top: 7px;
+    flex: 1 1 0;                   /* GROW to fill remaining height */
+    min-height: 0;
+}
+
+.chart-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+    min-width: 0; min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-card__title { font-size: 12px; font-weight: 600; color: var(--gray-800); margin-bottom: 4px; flex: 0 0 auto; }
+
+.chart-wrap {
+    position: relative;
+    flex: 1 1 0;           /* fill remaining card space */
+    min-height: 0;
+}
+.chart-wrap canvas {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ============= WIP CARD ============= */
+.wip-card {
+    background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 48px 28px; text-align: center; max-width: 380px; margin: auto;
+}
+.wip-icon  { font-size: 36px; margin-bottom: 10px; }
+.wip-card h2 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.wip-card p  { color: var(--gray-600); font-size: 12px; line-height: 1.5; }
